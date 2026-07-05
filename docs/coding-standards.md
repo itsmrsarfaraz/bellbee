@@ -43,10 +43,13 @@
 - **ESLint** (flat config, `eslint.config.js`) + **Prettier**
   (`.prettierrc.json`) for JavaScript in `resources/js/`.
 - **Stylelint** (`.stylelintrc.json`) for CSS in `resources/css/`,
-  configured to tolerate Tailwind's `@tailwind`/`@apply` at-rules.
-- Prefer Tailwind utility classes over new custom CSS. When custom
-  CSS is unavoidable, use CSS custom properties (variables) for
-  anything themeable (colors, spacing scale, etc.).
+  configured to tolerate Tailwind v4's at-rules (`@import`, `@theme`,
+  `@plugin`, `@custom-variant`, `@utility`, etc.).
+- Prefer Tailwind utility classes over new custom CSS. Tailwind v4
+  is CSS-first: design tokens live in `resources/css/app.css` under
+  `@theme`, not in a `tailwind.config.js` (removed in Milestone 2).
+  When custom CSS is unavoidable, use the same `@theme` custom
+  properties rather than hardcoded values.
 - No jQuery unless a specific WordPress/plugin integration requires
   it — Alpine.js covers interactivity needs.
 
@@ -59,6 +62,29 @@
 - Methods/properties: `camelCase`.
 - Config keys: `snake_case`.
 - Text domain: always `bellbee` for `__()`/`_e()`/etc.
+
+## Dependency Injection
+
+- Prefer constructor injection with type hints; the container
+  autowires anything with no explicit binding, so most classes need
+  no `register()` entry at all.
+- Bind an interface only when more than one implementation is
+  plausible (test doubles count). Don't bind a concrete class to
+  itself "just in case" — `bind()`/`singleton()` are for cases where
+  the container needs help (interfaces, factory closures), not a
+  ceremony every class must go through.
+- Prefer `singleton()` for stateless services and anything
+  expensive to build; `bind()` (transient) for anything that must
+  not be shared across call sites.
+
+## Hook Registration
+
+- Never call `add_action()`/`add_filter()` outside an `ActionRegistrar`/
+  `FilterRegistrar`. Push registrars onto `$this->hooks()` from a
+  provider's `boot()` method only — never from `register()`.
+- One `Registrar` per hook callback. Don't build a single registrar
+  that internally calls multiple `add_action()`s — the point is that
+  every hook is independently discoverable and testable.
 
 ## Internationalization
 

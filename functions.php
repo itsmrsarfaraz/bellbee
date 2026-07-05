@@ -17,5 +17,5 @@ if (!defined('ABSPATH')) {
     exit; // Disallow direct access.
 }
 
-/** @var \BellBee\Foundation\Application $bellbee */
-$bellbee = require __DIR__ . '/bootstrap/app.php';
+/** @var \BellBee\Foundation\Application|null $bellbee */
+$bellbee = require __DIR__ . '/bootstrap/bootstrap.php';

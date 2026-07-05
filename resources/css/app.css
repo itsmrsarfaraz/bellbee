@@ -1,11 +1,36 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+/*
+ * Tailwind v4 has no separate `darkMode` config option — the
+ * `dark:` variant is redefined here to match v3's class-based
+ * strategy (rather than v4's `prefers-color-scheme` default), since
+ * BellBee toggles dark mode via a `.dark` class on <html>.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens go here as `@theme` entries once the visual design
+ * is defined (later milestones) — e.g.:
+ *
+ *     @theme {
+ *         --color-brand: oklch(0.72 0.19 92);
+ *         --font-display: "Inter", sans-serif;
+ *     }
+ *
+ * v4 auto-detects template/class usage across the project (no
+ * `content: []` glob array to maintain), so no config file is
+ * required for Tailwind to see `templates/`, `template-parts/`,
+ * `patterns/`, or `app/`.
+ */
 
 /*
  * BellBee — application stylesheet entry point.
  *
- * This file is intentionally minimal for Milestone 1 (project
- * foundation). Component, layout, and utility styles are added
- * in later milestones as theme functionality is implemented.
+ * This file is intentionally minimal for Milestone 1/2 (project
+ * foundation + framework). Component, layout, and utility styles
+ * are added in later milestones as theme functionality is
+ * implemented.
  */

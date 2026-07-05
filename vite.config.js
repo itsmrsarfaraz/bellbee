@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
+import tailwindcss from '@tailwindcss/vite';
 
 /**
  * BellBee Vite configuration.
@@ -8,11 +9,17 @@ import { resolve } from 'node:path';
  * where they are enqueued by the PHP asset manager
  * (see `app/Assets`). No PHP/WordPress plugin is required — the
  * theme reads Vite's `manifest.json` directly at runtime.
+ *
+ * Tailwind v4 ships its own Vite plugin, which replaces the
+ * PostCSS + `tailwind.config.js` pipeline used by v3. Design tokens
+ * and plugin registration now live in `resources/css/app.css` itself
+ * (see the `@theme`/`@plugin` at-rules there).
  */
 export default defineConfig(({ mode }) => ({
     root: resolve(__dirname),
     base: '/wp-content/themes/bellbee/public/build/',
     publicDir: false,
+    plugins: [tailwindcss()],
 
     build: {
         manifest: true,

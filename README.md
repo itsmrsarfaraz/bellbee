@@ -4,8 +4,8 @@ BellBee is not simply a WordPress theme — it's a lightweight,
 modular, and highly extensible **theme ecosystem** built for
 professional, long-term development on a modern PHP 8.4 codebase.
 
-> **Status:** Foundation stage (Milestone 1). Theme functionality has
-> not been implemented yet — see [Roadmap](docs/roadmap.md).
+> **Status:** Core framework stage (Milestone 2). Theme functionality
+> has not been implemented yet — see [Roadmap](docs/roadmap.md).
 
 ---
 
@@ -56,7 +56,7 @@ popular this year. BellBee takes the opposite approach:
 
 ```text
 app/                  PSR-4 application code (namespace: BellBee\)
-├── Core/             Core theme wiring (introduced in later milestones)
+├── Core/             Core value objects (Theme) that later theme wiring builds on
 ├── Config/           Configuration repository/loading
 ├── Providers/        Service provider base classes and concrete providers
 ├── Hooks/            WordPress hook registrar contracts/implementations

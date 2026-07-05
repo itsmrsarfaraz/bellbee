@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace BellBee\Providers;
 
 use BellBee\Foundation\Application;
+use BellBee\Foundation\Container;
+use BellBee\Hooks\HookLoader;
 
 /**
  * Base contract for all service providers.
@@ -12,10 +14,15 @@ use BellBee\Foundation\Application;
  * A service provider is the unit through which a discrete piece of
  * functionality (assets, security, performance, integrations, ...)
  * registers its bindings and, once every provider has registered,
- * boots itself (e.g. attaches WordPress hooks).
+ * boots itself — typically by pushing one or more
+ * {@see \BellBee\Hooks\Registrar} instances onto the shared
+ * {@see HookLoader} via {@see self::hooks()}.
  *
- * No concrete providers are registered in Milestone 1 — this class
- * only establishes the pattern that later milestones build on.
+ * Providers are resolved by `Application::boot()` in the order they
+ * appear in `config('providers')`. Every provider's `register()` is
+ * called before any provider's `boot()`, so a provider may safely
+ * depend in `boot()` on a binding made by another provider's
+ * `register()`, regardless of load order.
  */
 abstract class ServiceProvider
 {
@@ -26,7 +33,8 @@ abstract class ServiceProvider
     /**
      * Bind services into the application container.
      *
-     * Called for every provider before any provider is booted.
+     * Called for every provider before any provider is booted. Must
+     * not have side effects (no WordPress calls) — only bindings.
      */
     public function register(): void
     {
@@ -34,9 +42,27 @@ abstract class ServiceProvider
     }
 
     /**
-     * Boot the provider (e.g. attach WordPress hooks via a Registrar).
+     * Boot the provider.
      *
-     * Called once every provider has been registered.
+     * Called once every provider has registered. This is where a
+     * provider typically resolves its own services from the
+     * container and pushes {@see \BellBee\Hooks\Registrar} instances
+     * onto {@see self::hooks()}.
      */
     abstract public function boot(): void;
+
+    protected function container(): Container
+    {
+        return $this->app->container();
+    }
+
+    /**
+     * The shared hook loader every provider pushes registrars onto.
+     * Flushed to WordPress once by `Application::boot()` after every
+     * provider has booted.
+     */
+    protected function hooks(): HookLoader
+    {
+        return $this->container()->make(HookLoader::class);
+    }
 }
