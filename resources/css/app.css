@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * BellBee — application stylesheet entry point.
+ *
+ * This file is intentionally minimal for Milestone 1 (project
+ * foundation). Component, layout, and utility styles are added
+ * in later milestones as theme functionality is implemented.
+ */

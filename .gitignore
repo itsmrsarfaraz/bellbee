@@ -1,0 +1,28 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Build output
+/public/build/
+*.log
+
+# Environment / local config
+.env
+.env.local
+.DS_Store
+Thumbs.db
+
+# Caches
+.phpunit.cache/
+.phpstan.cache/
+/storage/cache/
+/storage/logs/
+
+# IDE
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# npm
+npm-debug.log*

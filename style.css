@@ -1,0 +1,18 @@
+/*
+Theme Name: BellBee
+Theme URI: https://bellbee.dev
+Author: BellBee
+Author URI: https://bellbee.dev
+Description: BellBee is a lightweight, modular, and highly extensible WordPress theme built on a modern PHP 8.4 architecture. It ships with a TailwindCSS + Alpine.js frontend, a Composer-driven backend framework, and full compatibility with the Block Editor, Classic Editor, WooCommerce, and the major page builders.
+Version: 0.1.0
+Requires at least: 6.5
+Tested up to: 6.6
+Requires PHP: 8.4
+License: GNU General Public License v2 or later
+License URI: LICENSE
+Text Domain: bellbee
+Tags: block-patterns, custom-menu, custom-logo, editor-style, featured-images, full-site-editing, rtl-language-support, translation-ready, wide-blocks, accessibility-ready
+
+BellBee is distributed under the terms of the GNU GPL v2 (or later).
+See LICENSE for the complete license text.
+*/
